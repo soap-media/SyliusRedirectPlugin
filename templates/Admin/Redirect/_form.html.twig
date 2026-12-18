@@ -1,0 +1,40 @@
+<div class="row">
+    <div class="col-md-4">
+        {{ form_errors(form) }}
+        <div class="card mb-3">
+            <div class="card-body">
+                {{ form_row(form.source) }}
+                {{ form_row(form.destination) }}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                {{ form_row(form.enabled) }}
+                {{ form_row(form.permanent) }}
+                <div class="alert alert-info">
+                    {{ 'setono_sylius_redirect.form.redirect.permanent_help'|trans }}
+                </div>
+                {{ form_row(form.only404) }}
+                <div class="alert alert-info">
+                    {{ 'setono_sylius_redirect.form.redirect.only_404_help'|trans }}
+                </div>
+                {{ form_row(form.keepQueryString) }}
+                <div class="alert alert-info">
+                    {{ 'setono_sylius_redirect.form.redirect.keep_query_string_help'|trans }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                {{ form_row(form.channels) }}
+                <div class="alert alert-info">
+                    {{ 'setono_sylius_redirect.form.redirect.channels_help'|trans }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -4,29 +4,19 @@ declare(strict_types=1);
 
 namespace Setono\SyliusRedirectPlugin;
 
-use Sylius\Bundle\CoreBundle\Application\SyliusPluginTrait;
-use Sylius\Bundle\ResourceBundle\AbstractResourceBundle;
-use Sylius\Bundle\ResourceBundle\SyliusResourceBundle;
+use Setono\SyliusRedirectPlugin\DependencyInjection\SetonoSyliusRedirectExtension;
+use Symfony\Component\DependencyInjection\Extension\ExtensionInterface;
+use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-final class SetonoSyliusRedirectPlugin extends AbstractResourceBundle
+final class SetonoSyliusRedirectPlugin extends Bundle
 {
-    use SyliusPluginTrait;
-
-    /**
-     * @inheritdoc
-     */
-    public function getSupportedDrivers(): array
+    public function getPath(): string
     {
-        return [
-            SyliusResourceBundle::DRIVER_DOCTRINE_ORM,
-        ];
+        return \dirname(__DIR__);
     }
 
-    /**
-     * @inheritdoc
-     */
-    protected function getModelNamespace(): string
+    public function getContainerExtension(): ?ExtensionInterface
     {
-        return 'Setono\SyliusRedirectPlugin\Model';
+        return $this->extension ??= new SetonoSyliusRedirectExtension();
     }
 }
